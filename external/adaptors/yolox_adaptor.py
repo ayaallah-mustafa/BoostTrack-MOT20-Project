@@ -31,13 +31,13 @@ class PostModel(nn.Module):
 def get_model(path, dataset):
     exp = Exp(dataset)
     model = exp.get_model()
-    ckpt = torch.load(path)
+    ckpt = torch.load(path, map_location="cpu")
     model.load_state_dict(ckpt["model"])
     with warnings.catch_warnings():
         model = fuse_model(model)
-    model = model.half()
+    model = model.float()
     model = PostModel(model, exp)
-    model.cuda()
+    model.to("cpu")
     model.eval()
     return model
 

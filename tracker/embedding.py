@@ -6,10 +6,8 @@ import pickle
 import torch
 import cv2
 import torchvision
-import torchreid
 import numpy as np
 
-from external.adaptors.fastreid_adaptor import FastReID
 
 """
 Implementation from Deep OC-SORT:
@@ -178,6 +176,7 @@ class EmbeddingComputer:
         else:
             raise RuntimeError("Need the path for a new ReID model.")
 
+        from external.adaptors.fastreid_adaptor import FastReID
         model = FastReID(path)
         model.eval()
         model.cuda()
@@ -191,6 +190,7 @@ class EmbeddingComputer:
         evaluate on as well. Instead we use a different model for
         validation.
         """
+        import torchreid
         model = torchreid.models.build_model(name="osnet_ain_x1_0", num_classes=2510, loss="softmax", pretrained=False)
         sd = torch.load("external/weights/osnet_ain_ms_d_c.pth.tar")["state_dict"]
         new_state_dict = OrderedDict()

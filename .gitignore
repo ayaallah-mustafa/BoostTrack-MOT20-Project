@@ -1,0 +1,46 @@
+# Python environments
+venv/
+venv312/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Temporary and backup files
+*.bak
+*.bak2
+*.tmp
+
+# Build artifacts
+build/
+*.egg-info/
+*.so
+
+# Cache
+cache/
+
+# Large model weights
+external/weights/
+
+# MOT20 dataset
+data/MOT20/
+
+# Original large tracking videos
+results/trackers/MOT20-test/MOT20_Test_CMC_GBI_post_gbi/videos/*.mp4
+!results/trackers/MOT20-test/MOT20_Test_CMC_GBI_post_gbi/videos/h264/
+
+# Large annotation file
+data/MOT20/annotations/train.json
+
+
+# Large generated tracking results
+results/trackers/
+
+# Evaluation ground truth and detailed tracker outputs
+results/evaluation/ground_truth/
+results/hota_evaluation/gt/
+results/hota_evaluation/trackers/
+results/official_trackeval_val_half/*/gt/
+results/official_trackeval_val_half/*/trackers/
+

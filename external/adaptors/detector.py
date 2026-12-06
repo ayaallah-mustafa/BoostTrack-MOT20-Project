@@ -43,7 +43,7 @@ class Detector(torch.nn.Module):
             self.initialize_model()
 
         with torch.no_grad():
-            batch = batch.half()
+            batch = batch.float()
             output = self.model(batch)
         if output is not None:
             self.cache[tag] = output.cpu().detach()
